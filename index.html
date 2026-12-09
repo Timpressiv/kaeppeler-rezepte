@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Käppelers Rezepte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a working kitchen tool
+   IDEA a professional kitchen: menus hang as Bons on the steel rail, everything else is labelled with masking tape and marker
+   PICTURE the Bon rail; tape labels as the only other flourish
+   COLOUR white, graphite, kitchen steel, masking-tape beige, marker blue as the single accent
+   TYPE Archivo condensed for titles, Archivo for text, Permanent Marker only on tape
+   LAYOUT title + search, rail band, then a recipe register grouped by course in quiet ruled rows */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1c2023);--ink:light-dark(#23272b,#e6e9ea);--soft:light-dark(#5f666b,#a3abb0);--rule:light-dark(#dfe2e2,#343a3e);--steel:light-dark(#d5d9d8,#2a3034);--steelhi:light-dark(#f3f5f5,#5b646a);--tape:#efe3b4;--tapeink:#2a2b2e;--blue:light-dark(#1e4db7,#8fb0ff);--paper:#fbfbfa;--paperink:#23272b;--hl:light-dark(#eef2fb,#263043)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:72%;font-weight:750;line-height:1.02;letter-spacing:-.005em;margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header.wrap{padding-top:30px;padding-bottom:22px}
+.top{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(40px,6vw,64px)}
+.sub{color:var(--soft);margin:8px 0 0;max-width:56ch}
+.search{flex:1 1 300px;max-width:420px;position:relative}
+.search input{width:100%;height:48px;border:0;border-bottom:2px solid var(--ink);background:transparent;border-radius:0;padding:0 4px 0 34px;font-size:17px}
+.search input::placeholder{color:var(--soft)}
+.search input:focus{outline:none;border-bottom-color:var(--blue)}
+.search svg{position:absolute;left:2px;top:14px;width:20px;height:20px;stroke:var(--ink)}
+.tape{display:inline-block;font:400 15px/1.1 "Permanent Marker","Comic Sans MS",cursive;color:var(--tapeink);background:var(--tape);padding:4px 10px 3px;clip-path:polygon(2% 6%,98% 0,100% 92%,96% 100%,1% 96%,0 40%);transform:rotate(-1.2deg);white-space:nowrap}
+.tape:nth-child(2n){transform:rotate(.9deg)}
+.rail{background:var(--steel);position:relative;border-block:1px solid var(--rule)}
+.railhead{padding-top:20px;display:flex;align-items:center;gap:14px}
+.railhead h2{font-size:28px}
+.bar{height:12px;margin-top:14px;background:linear-gradient(180deg,var(--steelhi) 0,var(--steel) 55%,color-mix(in srgb,var(--steel),#000 18%) 100%);border-radius:2px;box-shadow:0 2px 4px -2px #0006}
+.bons{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(min(250px,72vw),1fr);gap:clamp(14px,2vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(4vw,16px);padding:0 max(4vw,16px) 34px;max-width:1240px;margin:-6px auto 0;scrollbar-width:none}
+@media(min-width:1340px){.bons{padding-inline:0}}
+.bons::-webkit-scrollbar{display:none}
+.bon{scroll-snap-align:start;display:flex;flex-direction:column;background:var(--paper);color:var(--paperink);padding:24px 16px 16px;position:relative;text-align:left;border:0;cursor:pointer;font:inherit;transform-origin:50% 0;transition:transform .4s cubic-bezier(.3,1.5,.5,1);box-shadow:0 1px 1px #0000001f,0 12px 20px -14px #00000066}
+.bon::before{content:"";position:absolute;left:50%;top:0;width:46px;height:16px;margin-left:-23px;background:linear-gradient(180deg,#7f878b,#c3c8cb 55%,#9aa1a5);border-radius:0 0 3px 3px}
+.bon::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;background:radial-gradient(circle 6px at 8px 12px,var(--steel) 98%,#0000) 0 0/16px 12px repeat-x}
+.bon:hover{transform:rotate(-1deg)}
+.bon .no{display:flex;justify-content:space-between;font-size:13px;padding-bottom:6px;border-bottom:1.5px solid currentColor}
+.bon .no b{font-weight:700}
+.bon h3{font-size:22px;line-height:1.15;margin:10px 0 10px;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bon ol{margin:0 0 12px;padding:0;list-style:none;border-top:1.5px dashed #23272b40}
+.bon li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px dashed #23272b2e;font-size:14px;line-height:1.3}
+.bon li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bon li.more{display:block;color:#5f666b}
+.bon li b{font-weight:500;color:#5f666b;font-size:13px}
+.bon .go{margin-top:auto;font-weight:650;font-size:15px;color:#1e4db7;text-decoration:underline;text-underline-offset:3px}
+.filters{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:26px 0 4px}
+.fgroup{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.fgroup>span{color:var(--soft);font-size:15px;margin-right:6px}
+.tog{height:40px;padding:0 10px;border:0;background:none;cursor:pointer;font-size:16px;font-weight:500;border-bottom:2px solid transparent}
+.tog:hover{border-bottom-color:var(--rule)}
+.tog[aria-pressed=true]{border-bottom-color:var(--blue);color:var(--blue);font-weight:650}
+.sub.fan{font-size:14px;margin-top:6px;opacity:.85}
+.count{color:var(--soft);font-size:15px;margin-left:auto}
+.reg{padding:8px 0 64px}
+.sec{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 32px;padding:26px 0 10px;border-top:2px solid var(--ink)}
+.sec+.sec{margin-top:18px}
+.sec h2{font-size:34px}
+.sec h2 small{display:block;font:400 15px Archivo,sans-serif;color:var(--soft);margin-top:6px;letter-spacing:0}
+.rows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));column-gap:32px}
+.row a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0 16px;border-bottom:1px solid var(--rule);text-decoration:none}
+.row h3{font-size:24px;font-stretch:78%}
+.row a:hover h3{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.row p{grid-column:1/-1;margin:0;color:var(--soft);font-size:15px;max-width:62ch}
+.row .tape{align-self:start;margin-top:2px}
+.row .menu{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.empty{padding:36px 0;color:var(--soft)}
+.wrap.view{padding-top:18px;padding-bottom:72px}
+.back{display:inline-flex;align-items:center;height:44px;color:var(--soft);font-weight:500;text-underline-offset:3px}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19em);gap:20px 40px;align-items:end;padding:8px 0 24px;border-bottom:2px solid var(--ink)}
+.rhead h1{font-size:clamp(36px,5vw,58px);text-wrap:balance}
+.rhead p{margin:10px 0 0;color:var(--soft);max-width:60ch;font-size:17px}
+.labels{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:16px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:12px;font-size:15px;color:var(--soft)}
+.facts a{color:var(--blue);font-weight:600;text-underline-offset:3px}
+.actions{display:grid;gap:10px}
+.btn{white-space:nowrap;height:50px;padding:0 20px;border-radius:4px;border:0;background:var(--blue);color:light-dark(#fff,#10204a);font-weight:650;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--rule)}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:4px;height:50px}
+.stepper button{width:50px;height:100%;border:0;background:none;font-size:22px;cursor:pointer}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper span{flex:1;text-align:center;font-weight:650;white-space:nowrap;padding:0 6px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;padding-top:28px}
+.ing{position:sticky;top:12px;align-self:start}
+.ing.free{position:static}
+.cols h2{font-size:30px;margin-bottom:12px}
+.comp{margin:0 0 22px}
+.comp h3{font:650 15px Archivo,sans-serif;margin:0 0 4px}
+.comp ul{list-style:none;margin:0;padding:0}
+.comp li{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:7px 0;border-bottom:1px solid var(--rule);font-size:16px}
+.q{font-weight:650;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.flag{font-size:13px;color:var(--soft);margin-left:6px;white-space:nowrap;font-style:italic}
+.est{font-size:15px;background:var(--hl);padding:10px 12px;margin:0 0 16px;border-left:3px solid var(--blue)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.steps li::before{content:counter(s);font:750 30px/1 Archivo,sans-serif;font-stretch:72%;color:var(--blue)}
+.steps .k{display:block;font-size:14px;font-weight:650;color:var(--soft);margin-bottom:3px}
+.ts{font-size:14px;font-weight:600;color:var(--blue);white-space:nowrap;margin-left:6px;text-underline-offset:3px}
+.notes{margin-top:30px;display:grid;gap:14px}
+.note h3{font:650 17px Archivo,sans-serif;margin:0 0 6px}
+.note ul{margin:0;padding-left:18px;font-size:15.5px}
+.note li+li{margin-top:5px}
+details.note{border-top:1px solid var(--rule);padding-top:12px}
+details.note summary{cursor:pointer;font-weight:650;min-height:32px}
+.mlist{list-style:none;margin:20px 0 0;padding:0}
+.mlist a{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none;align-items:start}
+.mlist a:hover h2{color:var(--blue)}
+.mlist h2{font-size:28px}
+.mlist p{margin:6px 0 0;color:var(--soft);font-size:15.5px}
+.cook{position:fixed;inset:0;background:var(--bg);z-index:10;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%}
+.cook[hidden]{display:none}
+.cbar{display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);border-bottom:1px solid var(--rule)}
+.cbar .t{flex:1;font:750 22px Archivo,sans-serif;font-stretch:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar button{height:44px;min-width:44px;border-radius:4px;border:1.5px solid var(--rule);background:var(--bg);cursor:pointer;padding:0 12px;font-weight:600}
+.prog{height:4px;background:var(--rule)}.prog i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.cbody{overflow-y:auto;padding:30px max(5vw,18px);max-width:880px;width:100%;margin:0 auto}
+.cnum{font-weight:650;color:var(--blue)}
+.ck{color:var(--soft);font-weight:600;margin:4px 0 14px}
+.ctext{font-size:clamp(23px,3.4vw,32px);line-height:1.35;margin:0}
+.cing{margin-top:26px;font-size:17px}
+.cing label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.cing input{width:24px;height:24px;accent-color:var(--blue);flex:none}
+.cing input:checked+span{text-decoration:line-through;color:var(--soft)}
+.cnav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--rule)}
+.cnav .btn{height:60px;font-size:18px}
+.wake{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.sec{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr);gap:28px}.ing{position:static}.rhead{grid-template-columns:minmax(0,1fr)}.actions{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:600px){.count{width:100%;margin:2px 0 0}.mlist a{grid-template-columns:minmax(0,1fr);gap:6px}.filters{gap:2px 12px}}
+@media(prefers-reduced-motion:reduce){.bon,.prog i{transition:none}.bon:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<section class="cook" id="cook" hidden aria-label="Kochmodus">
+ <div>
+  <div class="cbar"><button id="cClose">Beenden</button><span class="t" id="cTitle"></span><button id="cIng">Zutaten</button></div>
+  <div class="prog"><i id="cProg"></i></div>
+ </div>
+ <div class="cbody" id="cBody"></div>
+ <div class="cnav"><button class="btn ghost" id="cPrev">Zurück</button><button class="btn" id="cNext">Weiter</button></div>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,R={},M={};
+const st={q:'',gang:'',zutat:'',port:{}};
+const store={get(k,d){try{const v=localStorage.getItem('kr-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kr-'+k,JSON.stringify(v))}catch(e){}}};
+st.port=store.get('port',{});
+const GANG=['Vorspeise','Hauptgang','Beilage','Dessert','Grundrezept','Frühstück','Getränk'];
+const ZUT=['Fleisch','Fisch','Vegetarisch'];
+const yt=(v,s)=>'https://www.youtube.com/watch?v='+encodeURIComponent(v)+(s?'&t='+Math.floor(s)+'s':'');
+const mmss=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+const FR={0.25:'¼',0.5:'½',0.75:'¾'};
+const de=n=>String(n).replace('.',',');
+function fmtNum(x,u){
+ if(u==='kg'||u==='l')return de(Math.round(x*10)/10);
+ if(u==='g'||u==='ml'){const r=x<20?1:x<100?5:10;return de(Math.round(x/r)*r)}
+ const q=Math.round(x*4)/4,i=Math.floor(q),f=q-i;
+ if(!f)return String(i);
+ return (i?i:'')+(FR[f]||de(f));
+}
+const COUNT=['','Stück','Scheiben','Päckchen'];
+function qty(z,f){
+ if(z.m==null)return '';
+ const u=z.u||'';
+ if(u==='Prise')return de(z.m)+' Prise';
+ const one=x=>{
+  if(COUNT.includes(u)&&z.m>=1){const r=Math.round(x*100)/100;if(Math.abs(r-Math.round(r))<.15)return String(Math.round(r));return Math.floor(r)+'–'+Math.ceil(r)}
+  return fmtNum(x,u)};
+ let s;
+ if(z.m2!=null&&COUNT.includes(u)&&z.m>=1){const lo=Math.max(1,Math.floor(z.m*f+.15)),hi=Math.ceil(z.m2*f-.15);s=lo>=hi?String(lo):lo+'–'+hi}
+ else{const a=one(z.m*f);s=z.m2!=null?(a.includes('–')?a:a+'–'+one(z.m2*f)):a}
+ return s+(u?' '+u:'');
+}
+function factor(r){const p=r.port;if(p.fix)return 1;return (st.port[r.id]||p.n)/p.n}
+function portOf(r){return r.port.fix?r.port.n:(st.port[r.id]||r.port.n)}
+function hay(r){return [r.t,r.kurz,...r.gang,r.zutat,...r.komp.flatMap(k=>[k.n,...k.z.map(z=>z.n)]),...r.s.map(s=>s.x),...(r.hin||[])].join(' ').toLowerCase()}
+function togs(list,key,label){return '<div class="fgroup" role="group" aria-label="'+label+'"><span>'+label+'</span>'+list.map(x=>'<button class="tog" data-f="'+key+'" data-v="'+esc(x)+'" aria-pressed="'+(st[key]===x)+'">'+esc(x)+'</button>').join('')+'</div>'}
+const tape=t=>'<span class="tape">'+esc(t)+'</span>';
+const PLUR={Vorspeise:'Vorspeisen',Hauptgang:'Hauptgänge',Beilage:'Beilagen',Dessert:'Desserts',Grundrezept:'Grundrezepte',Getränk:'Getränke',Frühstück:'Frühstück'};
+const SUBS={Vorspeise:'Zum Anfangen und als Fingerfood',Hauptgang:'Fleisch, Fisch und Pasta',Beilage:'Was daneben auf den Teller kommt',Dessert:'Zum Schluss',Grundrezept:'Soßen und Basics, die man öfter braucht',Getränk:'Shots und Drinks',Frühstück:'Zum Vorbereiten für den Morgen'};
+function home(){
+ const bons=D.menus.map((m,i)=>'<button class="bon" data-go="m-'+esc(m.id)+'"><span class="no"><b>Bon '+(i+1)+'</b><span>'+m.port+' Personen</span></span><h3>'+esc(m.t)+'</h3><ol>'+m.r.slice(0,m.r.length>4?3:4).map(id=>'<li><b>'+esc(R[id].gang[0])+'</b><span>'+esc(R[id].t)+'</span></li>').join('')+(m.r.length>4?'<li class="more">und '+(m.r.length-3)+' weitere</li>':'')+'</ol><span class="go">Menü öffnen</span></button>').join('');
+ $('#app').innerHTML='<header class="wrap"><div class="top"><div><h1>Käppelers Rezepte</h1><p class="sub">Die Rezepte aus Dominik Käppelers Videos, mit den Schritten aus dem Video und einem Kochmodus fürs Handy.</p><p class="sub fan">Eine inoffizielle Fan-Sammlung, nicht von Dominik selbst. Alle Rezepte stammen aus seinen Videos auf <a href="https://www.youtube.com/@dominik.kaeppeler" target="_blank" rel="noopener">YouTube</a>.</p></div><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Zutat, Gericht oder Technik suchen" value="'+esc(st.q)+'" aria-label="Rezepte durchsuchen"></label></div></header><section class="rail" aria-label="Menüs"><div class="wrap railhead"><h2>Komplette Menüs, so wie Dominik sie kombiniert</h2></div><div class="wrap"><div class="bar"></div></div><div class="bons">'+bons+'</div></section><main class="wrap"><div class="filters" id="filters">'+togs(GANG,'gang','Gang')+togs(ZUT,'zutat','Hauptzutat')+'<span class="count" id="count"></span></div><div class="reg" id="grid"></div></main>';
+ $('#q').addEventListener('input',e=>{st.q=e.target.value;list()});
+ $('#filters').addEventListener('click',e=>{const b=e.target.closest('.tog');if(!b)return;const k=b.dataset.f;st[k]=st[k]===b.dataset.v?'':b.dataset.v;document.querySelectorAll('.tog[data-f='+k+']').forEach(c=>c.setAttribute('aria-pressed',st[k]===c.dataset.v));list()});
+ list();
+}
+function list(){
+ const words=st.q.toLowerCase().split(/\s+/).filter(Boolean);
+ const rs=D.recipes.filter(r=>(!st.gang||r.gang.includes(st.gang))&&(!st.zutat||r.zutat===st.zutat)&&words.every(w=>hay(r).includes(w)));
+ $('#count').textContent=rs.length===1?'1 Rezept':rs.length+' Rezepte';
+ const row=r=>'<li class="row"><a href="#r-'+esc(r.id)+'"><h3>'+esc(r.t)+'</h3>'+tape(r.zutat)+'<p>'+esc(r.kurz)+'</p>'+(r.menu?'<span class="menu">Aus dem '+esc(M[r.menu].t)+'</span>':'')+'</a></li>';
+ const secs=GANG.map(g=>{const xs=rs.filter(r=>(st.gang?st.gang:r.gang[0])===g);return xs.length?'<section class="sec"><h2>'+PLUR[g]+'<small>'+SUBS[g]+'</small></h2><ul class="rows">'+xs.map(row).join('')+'</ul></section>':''}).join('');
+ $('#grid').innerHTML=rs.length?secs:'<p class="empty">Kein Rezept passt dazu. Versuch es mit einem anderen Wort oder nimm einen Filter heraus.</p>';
+}
+function fitIng(){const e=document.querySelector('.ing');if(e)e.classList.toggle('free',e.offsetHeight>innerHeight-24)}
+addEventListener('resize',fitIng);document.fonts&&document.fonts.ready.then(fitIng);
+function recipe(r,keep){
+ const f=factor(r),p=r.port,n=portOf(r);
+ const unit=p.u||(n===1?'Person':'Personen');
+ const ing=r.komp.map(k=>'<div class="comp">'+(r.komp.length>1?'<h3>'+esc(k.n)+'</h3>':'')+'<ul>'+k.z.map(z=>'<li><span class="q">'+esc(qty(z,f))+'</span><span>'+esc(z.n)+(z.o?'<span class="flag">optional</span>':'')+(z.v?'<span class="flag">nur im Video</span>':'')+'</span></li>').join('')+'</ul></div>').join('');
+ const steps=r.s.map(s=>'<li><span>'+(r.komp.length>1?'<span class="k">'+esc(r.komp[s.k].n)+'</span>':'')+esc(s.x)+' <a class="ts" href="'+yt(r.v,s.ts)+'" target="_blank" rel="noopener">ab '+mmss(s.ts)+'</a></span></li>').join('');
+ const m=r.menu?M[r.menu]:null;
+ $('#app').innerHTML='<main class="wrap view"><a class="back" href="#">Zurück zur Übersicht</a><div class="rhead"><div><h1>'+esc(r.t)+'</h1><p>'+esc(r.kurz)+'</p><div class="labels">'+r.gang.map(tape).join('')+tape(r.zutat)+'</div><div class="facts">'+(r.zeit?'<span>'+esc(r.zeit)+'</span>':'')+(m?'<span>Gehört zum <a href="#m-'+esc(m.id)+'">'+esc(m.t)+'</a></span>':'')+'<a href="'+yt(r.v)+'" target="_blank" rel="noopener">Video auf YouTube</a></div></div><div class="actions"><div class="stepper" aria-label="Portionen"><button id="pm" aria-label="Weniger" '+(p.fix||n<=1?'disabled':'')+'>−</button><span id="pn">'+n+' '+esc(unit)+'</span><button id="pp" aria-label="Mehr" '+(p.fix||n>=20?'disabled':'')+'>+</button></div><button class="btn" id="cookBtn">Kochmodus starten</button></div></div><div class="cols"><section class="ing"><h2>Zutaten</h2>'+(p.est||p.fix?'<p class="est">'+esc(p.note)+'</p>':'')+ing+'</section><section><h2>Zubereitung</h2><ol class="steps">'+steps+'</ol><div class="notes">'+(r.hin&&r.hin.length?'<div class="note"><h3>Gut zu wissen</h3><ul>'+r.hin.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul></div>':'')+'<details class="note"><summary>Abgleich mit dem Video: '+r.pr.length+' '+(r.pr.length===1?'Hinweis':'Hinweise')+'</summary><ul style="margin-top:8px">'+r.pr.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul></details></div></section></div></main>';
+ const setN=d=>{st.port[r.id]=Math.max(1,Math.min(20,n+d));store.set('port',st.port);const y=scrollY;recipe(r,true);scrollTo(0,y)};
+ $('#pm').onclick=()=>setN(-1);$('#pp').onclick=()=>setN(1);
+ $('#cookBtn').onclick=()=>cook.open(r);
+ fitIng();
+ if(!keep)window.scrollTo(0,0);
+}
+function menu(m){
+ $('#app').innerHTML='<main class="wrap view"><a class="back" href="#">Zurück zur Übersicht</a><div class="rhead"><div><h1>'+esc(m.t)+'</h1><p>'+esc(m.kurz)+'</p><div class="facts"><span>Für '+m.port+' Personen</span><a href="'+yt(m.v)+'" target="_blank" rel="noopener">Video auf YouTube</a></div></div></div><ul class="mlist">'+m.r.map(id=>{const r=R[id];return '<li><a href="#r-'+esc(id)+'">'+tape(r.gang[0])+'<div><h2>'+esc(r.t)+'</h2><p>'+esc(r.kurz)+'</p></div></a></li>'}).join('')+'</ul></main>';
+ window.scrollTo(0,0);
+}
+const cook={r:null,i:0,showIng:false,lock:null,
+ open(r){this.r=r;this.i=store.get('step-'+r.id,0);if(this.i>=r.s.length)this.i=0;this.showIng=false;$('#cook').hidden=false;document.body.style.overflow='hidden';this.wake();this.draw()},
+ close(){$('#cook').hidden=true;document.body.style.overflow='';try{this.lock&&this.lock.release()}catch(e){}this.lock=null},
+ async wake(){try{this.lock=await navigator.wakeLock.request('screen');this.lockOk=true}catch(e){this.lockOk=false}this.draw()},
+ draw(){const r=this.r;if(!r)return;const f=factor(r),n=r.s.length;$('#cTitle').textContent=r.t;$('#cProg').style.width=((this.i+1)/n*100)+'%';
+  const checked=store.get('chk-'+r.id,{});
+  if(this.showIng){$('#cIng').textContent='Schritte';$('#cBody').innerHTML='<div class="cnum">Zutaten für '+portOf(r)+' '+esc(r.port.u||'Personen')+'</div><div class="cing">'+r.komp.map((k,ki)=>(r.komp.length>1?'<p class="ck">'+esc(k.n)+'</p>':'')+k.z.map((z,zi)=>{const id=ki+'-'+zi;return '<label><input type="checkbox" data-c="'+id+'" '+(checked[id]?'checked':'')+'><span><b>'+esc(qty(z,f))+'</b> '+esc(z.n)+'</span></label>'}).join('')).join('')+'</div>';
+   $('#cBody').querySelectorAll('input').forEach(c=>c.onchange=()=>{const v=store.get('chk-'+r.id,{});v[c.dataset.c]=c.checked;store.set('chk-'+r.id,v)});
+   $('#cPrev').disabled=true;$('#cNext').textContent='Zu den Schritten';return}
+  $('#cIng').textContent='Zutaten';$('#cPrev').disabled=this.i===0;$('#cNext').textContent=this.i===n-1?'Fertig':'Weiter';
+  const s=r.s[this.i],k=r.komp[s.k];
+  const used=k.z.filter(z=>z.n.toLowerCase().split(/[\s,()]+/).some(w=>w.length>3&&s.x.toLowerCase().includes(w.slice(0,5))));
+  $('#cBody').innerHTML='<div class="cnum">Schritt '+(this.i+1)+' von '+n+'</div>'+(r.komp.length>1?'<p class="ck">'+esc(k.n)+'</p>':'<p class="ck"></p>')+'<p class="ctext">'+esc(s.x)+'</p>'+(used.length?'<div class="cing">'+used.map(z=>'<label style="cursor:default"><span><b>'+esc(qty(z,f))+'</b> '+esc(z.n)+'</span></label>').join('')+'</div>':'')+'<p style="margin-top:22px"><a class="ts" style="font-size:15px;margin:0" href="'+yt(r.v,s.ts)+'" target="_blank" rel="noopener">Im Video ab '+mmss(s.ts)+'</a></p><p class="wake">'+(this.lockOk?'Bildschirm bleibt an.':'Hinweis: Dein Browser erlaubt hier kein Wachhalten des Bildschirms.')+'</p>'},
+ go(d){if(this.showIng){this.showIng=false;this.draw();return}const n=this.r.s.length;if(d>0&&this.i===n-1){store.set('step-'+this.r.id,0);this.close();return}this.i=Math.max(0,Math.min(n-1,this.i+d));store.set('step-'+this.r.id,this.i);this.draw();$('#cBody').scrollTop=0}
+};
+$('#cClose').onclick=()=>cook.close();
+$('#cPrev').onclick=()=>cook.go(-1);$('#cNext').onclick=()=>cook.go(1);
+$('#cIng').onclick=()=>{cook.showIng=!cook.showIng;cook.draw()};
+document.addEventListener('keydown',e=>{if($('#cook').hidden)return;if(e.key==='ArrowRight')cook.go(1);if(e.key==='ArrowLeft')cook.go(-1);if(e.key==='Escape')cook.close()});
+let tx=null;$('#cBody').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#cBody').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70)cook.go(dx<0?1:-1);tx=null});
+document.addEventListener('visibilitychange',()=>{if(!$('#cook').hidden&&document.visibilityState==='visible')cook.wake()});
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go});
+function route(){if(!D)return;cook.close();const h=location.hash.slice(1);if(h.startsWith('r-')&&R[h.slice(2)])return recipe(R[h.slice(2)]);if(h.startsWith('m-')&&M[h.slice(2)])return menu(M[h.slice(2)]);home()}
+window.addEventListener('hashchange',route);
+fetch('recipes.json').then(r=>r.json()).then(d=>{D=d;d.recipes.forEach(r=>R[r.id]=r);d.menus.forEach(m=>M[m.id]=m);route()}).catch(()=>{$('#app').innerHTML='<main class="wrap view"><h1>Rezepte konnten nicht geladen werden</h1><p class="sub">Bitte die Seite neu laden.</p></main>'});
+}
+</script>
+</body>
+</html>
